@@ -1,14 +1,14 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        unordered_map <char, int> lastSeen;
-        int i=0,n=0;
-        for (int j=0;j<s.length();j++){
-            char c=s[j];
-            if (lastSeen.find(c)!=lastSeen.end() && lastSeen[c]>=i)
-                i=lastSeen[c]+1;
+        vector <int> lastSeen(128,-1);
+        int i=0, n=0, l=s.length();
+        if (l==0)
+            return 0;
+        for (int j=0; j<l; j++){
+            i=max(i, lastSeen[s[j]]+1);
             n=max(n,j-i+1);
-            lastSeen[c]=j;
+            lastSeen[s[j]]=j;
         }
         return n;
     }
