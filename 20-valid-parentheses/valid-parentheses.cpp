@@ -2,7 +2,7 @@ class Solution {
 public:
     bool isValid(string s) {
         int l=s.length();
-        stack <int> st;
+        stack <char> st;
         for (int i=0; i<l; i++){
             if (s[i]=='(' || s[i]=='[' || s[i]=='{')
                 st.push(s[i]);
